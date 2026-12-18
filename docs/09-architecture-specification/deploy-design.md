@@ -42,9 +42,10 @@
 [GitHub Actions - deploy]  ※ environment: production
     ├── Docker build (.env生成含む)
     ├── Push to Artifact Registry
-    ├── Deploy to Cloud Run
-    └── Cleanup old images
+    └── Deploy to Cloud Run
 ```
+
+古いイメージの削除はワークフローでは行わず、Artifact Registry のクリーンアップポリシーに任せる（[iac.md](./iac.md) §7.3）。
 
 ### デプロイの発火制御
 
@@ -52,7 +53,7 @@
 |---|---|---|
 | トリガ | `push` to `main`（`paths`: `.github/**`, `front/**`） | PR ではデプロイしない |
 | `concurrency.group` | `${{ github.workflow }}-${{ github.ref }}` | 同一ブランチのデプロイを直列化する |
-| `concurrency.cancel-in-progress` | **`false`** | **CI とは逆**。実行途中でキャンセルすると Cloud Run のリビジョン切り替えや古いイメージ削除が中断され、不整合が残る。連続マージ時は後発が前発の完了を待つ |
+| `concurrency.cancel-in-progress` | **`false`** | **CI とは逆**。実行途中でキャンセルすると Cloud Run のリビジョン切り替えが中断され、不整合が残る。連続マージ時は後発が前発の完了を待つ |
 | `environment` | `production`（`url` は公開サイト <https://smartportalcom.com/> の固定値） | デプロイ履歴と URL を GitHub に記録する。**Cloud Run の直 URL を動的取得しない** — サービス名・リージョンがシークレットのため URL がマスクされ `environment_url` が記録されない。利用者が開くのも Cloudflare 経由の公開サイト側（issue #115） |
 | 承認ゲート | **なし** | main マージでそのままデプロイする運用を維持（issue #113 の判断） |
 
