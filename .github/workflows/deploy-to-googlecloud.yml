@@ -17,7 +17,7 @@ permissions:
     contents: read
 
 # デプロイは cancel-in-progress: false にする（CI とは逆）。実行途中でキャンセル
-# すると Cloud Run のリビジョン切り替えや古いイメージ削除が中断され、不整合が残る。
+# すると Cloud Run のリビジョン切り替えが中断され、不整合が残る。
 # 連続マージ時は後発が前発の完了を待つ。
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
@@ -101,15 +101,3 @@ jobs:
                     --region ${{ secrets.GCP_REGION }} \
                     --platform managed \
                     --allow-unauthenticated
-
-            - name: Cleanup old images
-              run: |
-                  IMAGE_NAME="${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.REPO_NAME }}/${{ secrets.APP_NAME }}"
-                  
-                  # 更新日時の降順で一覧し、先頭 5 件（＝最新5つ）を除外した残りを削除する
-                  gcloud artifacts docker images list ${IMAGE_NAME} --format="value(DIGEST)" --sort-by="~UPDATE_TIME" | tail -n +6 | while read -r DIGEST; do
-                      if [[ ! -z "${DIGEST}" ]]; then
-                          echo "Deleting old image: ${IMAGE_NAME}:${DIGEST}"
-                          gcloud artifacts docker images delete "$IMAGE_NAME@$DIGEST" --quiet
-                      fi
-                  done
