@@ -30,7 +30,7 @@
 
 | 技術 | バージョン | 用途 |
 |------|----------|------|
-| Next.js | ^16.3.5 | Reactフレームワーク (App Router) |
+| Next.js | ^16.4.5 | Reactフレームワーク (App Router) |
 | React | ^18 | UIライブラリ |
 | TypeScript | ^5 | 型安全性 |
 | Tailwind CSS | ^3.4.1 | ユーティリティファーストCSS |
@@ -46,7 +46,7 @@
 
 | 技術 | バージョン | 用途 |
 |------|----------|------|
-| Hono | ^4.13.8 | 軽量Webフレームワーク |
+| Hono | ^4.13.16 | 軽量Webフレームワーク |
 | hono/vercel | (hono内蔵) | Vercelアダプター（`handle()`でNext.js API Routeに統合） |
 | Resend | ^4.1.1 | メール送信 |
 | @google-cloud/storage | ^7.22.0 | GCSアクセス |
@@ -71,6 +71,6 @@
 | ESLint | ^9.39.2 | 静的解析 |
 | eslint-plugin-jsdoc | ^63.0.12 | JSDoc(TSDoc) 規約の lint 強制（`front/eslint.config.mjs`） |
 | Prettier | ^3.4.2 | コードフォーマット |
-| Jest | ^29.7.0 | ユニットテスト |
+| Jest | ^30.5.2 | ユニットテスト |
 | Playwright | ^1.64.1 | E2Eテスト（CI ランナー `ubuntu-latest` = Ubuntu 26.04 でブラウザを導入するには 1.61.0 以降が必要） |
 | fake-gcs-server | latest (Docker) | GCS 統合テスト用エミュレータ（`docker-compose.test.yml`） |
