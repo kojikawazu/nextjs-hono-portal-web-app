@@ -26,9 +26,9 @@ jobs:
             app: ${{ steps.filter.outputs.app }}
             terraform: ${{ steps.filter.outputs.terraform }}
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
 
-            - uses: dorny/paths-filter@v3
+            - uses: dorny/paths-filter@v4
               id: filter
               with:
                   # 除外条件は AND で結ぶ必要がある。既定の 'some' では
@@ -65,9 +65,9 @@ jobs:
             run:
                 working-directory: terraform
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
 
-            - uses: hashicorp/setup-terraform@v3
+            - uses: hashicorp/setup-terraform@v4
 
             - name: Terraform fmt / validate
               run: |

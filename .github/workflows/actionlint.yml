@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # actionlint は Git リポジトリの中で .github/workflows を探すため、checkout を先に置く
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # 公式イメージには actionlint 本体に加えて shellcheck / pyflakes が同梱されており、
       # run: の中身まで検査される。ローカル実行と「同じコマンド・同じバージョン」になる。
