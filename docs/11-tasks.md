@@ -73,6 +73,7 @@
 | T-61 | zod 3.24.1 → 4.6.7 へ移行し high（GHSA-mrhx-c7xc-m3w5）を解消（issue #165・Dependabot #154 を置き換え）。zod 4 に対応する `@hookform/resolvers` 3 → 7（6 / 7 の破壊的変更は effect-ts / typebox のみ）と、その peer の `react-hook-form` 7.54 → 7.92 を同時に更新。非推奨 API を移行（`z.string().email()` → `z.email()`、`.url()` → `z.url()`、refine の `message` → `error`、`z.ZodTypeAny` → `z.ZodType`）。eslint-plugin-react-hooks 経由の zod 3.25.76 は `pnpm dedupe` で 4.6.7 に寄せた。`z.url()` も `javascript:` を通すことを実測し、`typescript.md` の根拠を更新 | 完了 |
 | T-62 | Dependabot の PR（#159 hono 4.13.16・#166 zod 4）を 1 本に統合し、どの PR でも解消しない間接依存のアラートも同時に解消（issue #167）。T-60 で固定した overrides が再び advisory の範囲に入っていたため修正版へ更新（`minimatch@9`→11.0.12・`glob@10`→14.0.9・`fast-xml-parser`→5.12.1・`ws`→8.23.2）。宣言範囲内に修正版がある `cross-spawn` / `semver` は固定を増やさず lockfile の更新で対応。jest 29 が要求する `glob@^7` は修正版が無く、`test-exclude@6` の `promisify(require('glob'))` が glob 14 の CJS（関数ではなくオブジェクト）と互換でないため override では直せず、**jest 29 → 30 へ更新**した（jest 30 は `glob.sync` を named export 経由で呼ぶため `glob@13`→14.0.9 の override が成立する）。jest 29 と共に参照が消えた `brace-expansion@2` / `form-data@4` の override は削除 | 完了 |
 | T-63 | デプロイ後の古いイメージ削除が 2026-11-08 から失敗し続けていた問題を解消（issue #169）。ワークフローの `Cleanup old images` を廃止し、Artifact Registry のクリーンアップポリシー（`gcr.tf`）へ移した（[iac.md](./09-architecture-specification/iac.md) §7.3）。反映にはマージ後の `make tf-apply` が必要 | 完了 |
+| T-64 | `.github/dependabot.yml` を追加し、GitHub Actions と npm の更新 PR を種類ごとにまとめる（issue #149）。npm のメジャー更新は PR を作らず個別に対応する（[audit.md](./06-security-specification/audit.md)「依存の自動更新」）。Node 20 向けアクションの更新は、この設定で届く PR をマージして完了する | 完了 |
 
 ## 2. 未対応・検討中タスク
 

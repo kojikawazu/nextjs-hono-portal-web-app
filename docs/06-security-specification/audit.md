@@ -14,6 +14,19 @@
 
 > **件数をこの表の外へ転記しない。** 2026-01-31 の結論が「残存 8 件・Next.js 16 アップグレード待ち」のままタスク表に写され、実態（残存 2 件・対応済み）と乖離した事例がある。
 
+### 依存の自動更新（Dependabot）
+
+設定は `.github/dependabot.yml`。毎週月曜 9:00（JST）に確認し、公開から 7 日未満の版は対象にしない（脆弱性の修正には、この猶予は適用されない）。
+
+| 対象 | PR のまとめ方 | メジャー更新 |
+|---|---|---|
+| GitHub Actions（デプロイ用 `google-github-actions/*`） | 1 本。PR の CI では動かないため、マージ後のデプロイ結果を確認する | 含む |
+| GitHub Actions（上記以外） | 1 本 | 含む |
+| npm（`front/`）の通常の更新 | minor / patch を 1 本 | **PR を作らない**。issue を立てて個別に行う |
+| npm（`front/`）の脆弱性の修正 | minor / patch を 1 本 | 個別の PR |
+
+**PR が来ないアラートがある。** 間接依存は、親の宣言範囲や `pnpm.overrides` の固定に阻まれると Dependabot が更新できず（`security_update_not_possible`）、PR を作らずにアラートだけが残る（issue #167）。アラート一覧も定期的に確認し、宣言範囲内に修正版があれば lockfile の更新、無ければ overrides の見直しで対応する。
+
 ## 9. CI によるシークレット混入検出
 
 `.github/workflows/secret-scan.yml` が、鍵・`.env` などの秘匿ファイルが Git 管理下に入っていないかを全 PR と main への push で検査する。
