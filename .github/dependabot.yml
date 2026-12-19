@@ -1,0 +1,55 @@
+# 依存の自動更新。方針と、自動では直らないケースの扱いは
+# docs/06-security-specification/audit.md「依存の自動更新（Dependabot）」を参照する。
+version: 2
+
+updates:
+    # /.github/workflows を対象にする（directory は "/" と書く仕様）
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: Asia/Tokyo
+      # 公開直後の版を避ける（不具合や改ざんが見つかるまでの猶予）
+      cooldown:
+          default-days: 7
+      groups:
+          # デプロイ時にしか動かず PR の CI では検証できない。問題が出たときに
+          # 単独で切り戻せるよう、他のアクションと分ける（先に一致したグループに入る）。
+          deploy-actions:
+              patterns:
+                  - 'google-github-actions/*'
+          ci-actions:
+              patterns:
+                  - '*'
+
+    # pnpm も npm と書く仕様
+    - package-ecosystem: npm
+      directory: /front
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: Asia/Tokyo
+      cooldown:
+          default-days: 7
+      # メジャー更新は破壊的変更の確認が要るため、issue を立てて個別に行う。
+      # update-types の指定は通常の更新にだけ効き、脆弱性の修正 PR は止まらない。
+      ignore:
+          - dependency-name: '*'
+            update-types:
+                - version-update:semver-major
+      groups:
+          npm-minor-patch:
+              patterns:
+                  - '*'
+          # applies-to の既定は version-updates のため、脆弱性の修正は別に書く。
+          # メジャーは含めない（移行が要る 1 件が、他の修正のマージを止めるため）。
+          npm-security:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+              update-types:
+                  - minor
+                  - patch
